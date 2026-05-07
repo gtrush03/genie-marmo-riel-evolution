@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<!--
+  ARCHETYPE: story-scroll
+  BEST FOR: long-form narratives, brand stories, mission-driven launches,
+            product reveals with pacing, editorial features, retreats, films.
+  REFERENCES: apple.com/iphone, fragmented.fm, are.na/blog longreads.
+  STRUCTURE: nav · hero (full-bleed image + h1 anchor) · chapter 01 · pull-quote ·
+             chapter 02 · gallery interstitial · chapter 03 · cta · footer.
+  Sections are numbered, sticky chapter labels track scroll progress.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Riel — An evolution in movements.</title>
+  <meta name="description" content="An evolution in movements.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="Riel">
+  <meta property="og:description" content="An evolution in movements.">
+  <meta property="og:image" content="assets/hero.jpg">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #0e0b14;
+      --bg1: #171221;
+      --bg2: #20192e;
+      --ink0: #f4ede0;
+      --ink1: #d2cbc1;
+      --ink-mute: #8d8784;
+      --line: #312d33;
+      --line-strong: #534f51;
+      --accent: #d97757;
+      --accent-soft: #5f362f;
+      --display: 'Fraunces', Georgia, serif;
+      --body: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.5vw + 14px, 19px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 680px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 18px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--bg0) 60%, transparent), transparent);
+      mix-blend-mode: difference;
+    }
+    nav .brand { font-family: var(--display); font-weight: 600; color: var(--ink0); text-decoration: none; font-size: 17px; letter-spacing: -0.01em; }
+    nav .chapter-tracker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink0); }
+
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: flex-end;
+      padding: 0 0 clamp(48px, 8vw, 96px); overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg0) 30%, transparent) 50%, var(--bg0) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; padding: 0 clamp(20px, 4vw, 32px); max-width: 900px; }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 9vw, 110px); line-height: 0.96; letter-spacing: -0.03em;
+      font-weight: 600; font-style: italic;
+      margin-top: 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .lede { color: var(--ink1); margin-top: 28px; font-size: clamp(18px, 1vw + 14px, 22px); max-width: 56ch; }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+      padding: 8px 14px;
+      border: 1px solid var(--accent-soft); border-radius: 999px;
+    }
+    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    .chapter { padding: clamp(96px, 14vw, 180px) 0; position: relative; }
+    .chapter h2 {
+      font-family: var(--display); font-weight: 600;
+      font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.025em;
+      margin: 24px 0;
+    }
+    .chapter h2 em { font-style: italic; color: var(--accent); }
+    .chapter .num {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .chapter p { margin-top: 24px; color: var(--ink1); }
+    .chapter p:first-of-type::first-letter {
+      font-family: var(--display); font-size: 4em; line-height: 0.9;
+      float: left; padding: 0.05em 0.12em 0 0; color: var(--accent); font-weight: 600;
+    }
+
+    .pullquote {
+      padding: clamp(64px, 10vw, 120px) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .pullquote blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(28px, 5vw, 56px); line-height: 1.2; letter-spacing: -0.02em;
+      max-width: 22ch; margin: 0 auto; text-align: center;
+    }
+    .pullquote blockquote em { color: var(--accent); font-style: normal; }
+    .pullquote cite { display: block; margin-top: 32px; text-align: center; font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+
+    .gallery { padding: clamp(64px, 10vw, 120px) 0; }
+    .gallery-grid {
+      display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 720px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .gallery-grid img {
+      width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3/4; border-radius: 8px;
+      transition: transform .6s ease;
+    }
+    .gallery-grid img:hover { transform: scale(1.02); }
+
+    .cta-section { padding: clamp(80px, 12vw, 140px) 0; text-align: center; }
+    .cta-section h2 { font-family: var(--display); font-style: italic; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.025em; }
+    .cta-section h2 em { font-style: normal; color: var(--accent); }
+    .cta-section p { color: var(--ink1); margin: 24px auto 0; max-width: 50ch; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 56px; padding: 0 28px;
+      border-radius: 12px; font-weight: 500; font-size: 16px;
+      text-decoration: none; transition: transform .2s ease;
+      margin-top: 36px;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); }
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0; }
+    footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+    footer .links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer .links a { color: var(--ink1); text-decoration: none; }
+    footer .links a:hover { color: var(--accent); }
+    footer .made { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(30px); animation: reveal .9s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 16px; display:block; }
+.composed { padding: clamp(72px, 12vw, 140px) 0; position: relative; }
+.composed h2 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.02em; margin: 16px 0 32px; font-style: italic; }
+.composed h2 em { color: var(--accent); font-style: normal; }
+.composed .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+.composed p { margin-top: 16px; color: var(--ink1); }
+.composed .note { margin-top: 32px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* narrative-quote drop cap */
+.composed-narrative-quote p:first-of-type::first-letter { font-family: var(--display); font-size: 4em; line-height: 0.9; float: left; padding: 0.04em 0.12em 0 0; color: var(--accent); font-style: italic; font-weight: 600; }
+
+/* timeline */
+.timeline-list { list-style: none; padding: 0; margin: 32px 0 0; }
+.timeline-list li { display: grid; grid-template-columns: 60px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.timeline-list li:last-child { border-bottom: 1px solid var(--line); }
+.timeline-list .t-year { font-family: var(--mono); font-size: 13px; letter-spacing: 0.2em; color: var(--accent); padding-top: 4px; }
+.timeline-list strong { font-family: var(--display); font-weight: 500; font-style: italic; font-size: clamp(20px, 2.4vw, 28px); color: var(--ink0); display: block; margin-bottom: 6px; letter-spacing: -0.01em; }
+.timeline-list p { margin-top: 0; color: var(--ink1); font-size: 16px; }
+
+/* photo row */
+.photo-row { display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .photo-row { grid-template-columns: 1fr 1fr; gap: 32px; } }
+.photo-row figure { margin: 0; }
+.photo-row img { width: 100%; height: auto; display: block; border-radius: 4px; aspect-ratio: 1/1; object-fit: cover; }
+.photo-row figcaption { margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); line-height: 1.6; }
+
+/* archive list */
+.archive-list { list-style: none; padding: 0; margin: 32px 0 0; }
+.archive-list li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 28px 0; border-top: 1px solid var(--line); align-items: start; }
+.archive-list li:last-child { border-bottom: 1px solid var(--line); }
+.archive-list .r-num { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.2em; padding-top: 6px; }
+.archive-list .r-meta strong { font-family: var(--display); font-weight: 500; font-style: italic; font-size: clamp(20px, 2.4vw, 26px); color: var(--ink0); display: block; letter-spacing: -0.01em; }
+.archive-list .r-meta span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-top: 4px; }
+.archive-list p { grid-column: 2; margin-top: 12px; font-size: 16px; }
+
+/* kit grid */
+.kit-grid { display: grid; gap: 32px; margin-top: 32px; }
+@media (min-width: 720px) { .kit-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.kit-grid > div { padding-top: 16px; border-top: 1px solid var(--line); }
+.kit-grid dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.kit-grid dd { margin: 0; color: var(--ink1); font-size: 16px; line-height: 1.7; }
+
+/* cta */
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
+.btn-ghost { background: transparent; color: var(--ink0); border: 1px solid var(--line-strong); padding: 0 24px; min-height: 56px; display: inline-flex; align-items: center; border-radius: 12px; text-decoration: none; transition: border-color .2s ease, color .2s ease; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* hairline signature motif */
+.composed::before { content: ""; position: absolute; top: 0; left: clamp(20px, 4vw, 32px); width: 0; height: 1px; background: var(--accent); animation: hairline 1.4s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+@keyframes hairline { to { width: clamp(60px, 14vw, 200px); } }
+
+/* cinematic mood: subtle film grain */
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence baseFrequency='.9'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/></svg>");
+  opacity: .035; mix-blend-mode: overlay; }
+
+/* anchor accent symbol */
+.chapter h2::before, .composed h2::before { content: "◐ "; color: var(--accent-soft); margin-right: 8px; font-style: normal; font-size: 0.6em; vertical-align: 0.2em; opacity: 0.7; }
+.cta-section h2::before { content: ""; margin: 0; }
+.pullquote blockquote::before { content: "◐"; display: block; color: var(--accent); font-size: 16px; margin-bottom: 24px; }
+
+/* small mobile tweaks */
+@media (max-width: 719px) {
+  .timeline-list li, .archive-list li { grid-template-columns: 40px 1fr; gap: 12px; }
+  .archive-list p { grid-column: 1 / -1; }
+}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">Riel</a>
+  <span class="chapter-tracker">AN EVOLUTION · IN MOVEMENTS</span>
+</nav>
+<section class="hero">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="A musician in silhouette by a window, late afternoon"></div>
+  <div class="hero-content">
+    <span class="kicker"><span class="dot"></span>AN EVOLUTION · IN MOVEMENTS</span>
+    <h1>riel, <em>becoming</em>.</h1>
+    <p class="lede">A scrolling field-notes record of one musician's arc — from the first cassette in a bedroom to the room he plays now. Best opened with headphones and a long afternoon.</p>
+  </div>
+</section>
+
+<section class="composed composed-narrative-quote reveal">
+  <div class="narrow">
+    <span class="num">PROLOGUE — before the first record</span>
+    <h2>he started in the dark, mostly by accident.</h2>
+    <p>The first songs weren't songs. They were conversations he had with the room — a borrowed guitar tuned by ear, the cheap mic clamped to a desk lamp, the take cut short whenever the radiator kicked in. He didn't write to release anything. He wrote because the notebooks were filling up with things he couldn't say out loud, and the tape was cheaper than therapy.</p>
+    <p>He'll tell you he doesn't remember exactly when it stopped being a habit and started being a practice. There's no clean origin story here. Only a slow accumulation: a chord, a phrase, a take where the breath sat right. Multiplied across years.</p>
+  </div>
+</section>
+
+<section class="composed composed-timeline reveal">
+  <div class="narrow">
+    <span class="eyebrow">CHAPTERS — the arc</span>
+    <h2>the arc, in four movements.</h2>
+    <ol class="timeline-list">
+      <li>
+        <span class="t-year">I.</span>
+        <div>
+          <strong>The bedroom years</strong>
+          <p>Demos cut to tape. Lyrics on graph paper. Songs that never left the hard drive but taught him how to listen.</p>
+        </div>
+      </li>
+      <li>
+        <span class="t-year">II.</span>
+        <div>
+          <strong>The first room with a name</strong>
+          <p>A small studio across town. Drums in the live room, a borrowed Wurlitzer, the first record that felt like a record.</p>
+        </div>
+      </li>
+      <li>
+        <span class="t-year">III.</span>
+        <div>
+          <strong>The road, briefly</strong>
+          <p>Two months in a van. Twelve cities. A handful of songs rewritten in soundcheck and never recorded the way they were played.</p>
+        </div>
+      </li>
+      <li>
+        <span class="t-year">IV.</span>
+        <div>
+          <strong>What he's making now</strong>
+          <p>Quieter, more spacious. Tape hiss as a rhythm section. The guitar pushed back so the breath can sit forward.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="note">Dates and titles to be filled in by the artist — this is a placeholder spine.</p>
+  </div>
+</section>
+
+<section class="chapter reveal" id="bedroom">
+  <div class="narrow">
+    <span class="num">I. — the bedroom years</span>
+    <h2>everything started <em>here</em>.</h2>
+    <p>The room was small enough that the reverb was wrong on purpose. He kept the lyric pages on the floor because the desk was the desk for the tape machine. There's a take from that period — first try, no comp, no edit — that he still won't replace. It's not the best take. It's the most honest one.</p>
+    <p>If you listen for it, you can hear the radiator. He left it in.</p>
+  </div>
+</section>
+
+<section class="composed composed-photo reveal">
+  <div class="wrap photo-row">
+    <figure><img src="assets/section-1.jpg" alt="A bedroom studio: tape machine, condenser mic, lyric pages on the floor"><figcaption>The first room. Tungsten lamp, no acoustic treatment, the tape machine that survived three moves.</figcaption></figure>
+    <figure><img src="assets/section-2.jpg" alt="Unlabeled cassette tapes, a folded setlist, a worn notebook"><figcaption>An archive that nobody asked for: unlabeled cassettes, the back of a setlist used as a chord chart, the notebook with the song that became the second record.</figcaption></figure>
+  </div>
+</section>
+
+<section class="pullquote reveal">
+  <div class="narrow">
+    <blockquote>i'm not trying to make a sound that's <em>new</em>. i'm trying to make a sound that's <em>true</em> — and then to make it so quiet that you have to come closer.</blockquote>
+    <cite>RIEL · ON THE CURRENT WORK</cite>
+  </div>
+</section>
+
+<section class="composed composed-archive reveal" id="releases">
+  <div class="narrow">
+    <span class="eyebrow">II. — selected releases</span>
+    <h2>the records, in order.</h2>
+    <ol class="archive-list">
+      <li>
+        <span class="r-num">01</span>
+        <div class="r-meta">
+          <strong>First record</strong>
+          <span>Self-released · Cassette &amp; bandcamp</span>
+        </div>
+        <p>A bedroom-recorded debut. Six songs, no overdubs past the second pass. The one nobody heard.</p>
+      </li>
+      <li>
+        <span class="r-num">02</span>
+        <div class="r-meta">
+          <strong>Second record</strong>
+          <span>Independent · Vinyl &amp; digital</span>
+        </div>
+        <p>The first record made in a room with a name on the door. Drums by a friend, mixed in two long weekends.</p>
+      </li>
+      <li>
+        <span class="r-num">03</span>
+        <div class="r-meta">
+          <strong>Third record</strong>
+          <span>In progress · 2026</span>
+        </div>
+        <p>The current work. Quieter than the last one. More tape. Less guitar than you'd expect from him.</p>
+      </li>
+    </ol>
+    <p class="note">Titles, labels, and dates pending verification from the artist.</p>
+  </div>
+</section>
+
+<section class="composed composed-grid reveal">
+  <div class="narrow">
+    <span class="eyebrow">III. — instruments, rooms, collaborators</span>
+    <h2>the kit, the rooms, the people.</h2>
+    <dl class="kit-grid">
+      <div>
+        <dt>instruments</dt>
+        <dd>A nylon-string passed down. A junk-shop Wurlitzer that needs a tuning every record. One Shure SM7B held together with gaff tape. A borrowed upright bass that mostly stays in the corner.</dd>
+      </div>
+      <div>
+        <dt>rooms</dt>
+        <dd>The bedroom that started it. A small studio across town. A friend's barn, two summers in a row. The kitchen, when nothing else was working.</dd>
+      </div>
+      <div>
+        <dt>collaborators</dt>
+        <dd>The drummer who plays softer than anyone else. The engineer who said "leave the radiator." The producer he hasn't met yet. To be filled in.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="chapter reveal" id="now">
+  <div class="narrow">
+    <span class="num">IV. — where it's going</span>
+    <h2>quieter, slower, <em>closer</em>.</h2>
+    <p>The new record is mostly room. He sets the mic up four feet back instead of four inches. He's keeping the page-turns, the chair-creaks, the breath he used to edit out. He's interested in what a song sounds like when you stop performing it.</p>
+    <p>It comes out when it's done.</p>
+  </div>
+</section>
+
+<section class="cta-section reveal" id="listen">
+  <div class="narrow">
+    <h2>listen from the <em>beginning</em>.</h2>
+    <p>Press play on chapter one. The rest unfolds as you scroll. (Streaming links go here once the catalogue is wired up.)</p>
+    <div class="cta-row">
+      <a href="#" class="btn btn-primary">Spotify</a>
+      <a href="#" class="btn btn-ghost">Apple Music</a>
+      <a href="#" class="btn btn-ghost">Bandcamp</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap row">
+    <div class="made">Made for @marmo · 2026-05-07 · placeholder bio — swap when verified</div>
+    <div class="links"><a href="#listen">Listen</a><a href="#releases">Releases</a><a href="#now">Now</a><a href="mailto:contact@example.com">Contact</a></div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 Inter,sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999"><img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span></a>
+
+</body>
+</html>
